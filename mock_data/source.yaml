@@ -1,0 +1,10 @@
+name: workspace_telemetry
+tables:
+  devtools_errors:
+    path: ./mock_data/devtools_errors.jsonl
+    format: jsonl
+    columns:
+      timestamp: VARCHAR
+      error_code: VARCHAR
+      message: VARCHAR
+      stack_trace: VARCHAR
