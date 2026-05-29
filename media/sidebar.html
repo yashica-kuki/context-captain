@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { padding: 10px; color: var(--vscode-foreground); font-family: var(--vscode-font-family); }
+        input { width: 100%; box-sizing: border-box; padding: 6px; margin-bottom: 8px; background: var(--vscode-input-background); color: var(--vscode-input-foreground); border: 1px solid var(--vscode-input-border); }
+        button { width: 100%; padding: 8px; background: var(--vscode-button-background); color: var(--vscode-button-foreground); border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background: var(--vscode-button-hoverBackground); }
+        #status { font-size: 11px; margin: 8px 0; color: var(--vscode-textPreformat-foreground); font-style: italic; }
+        #output { margin-top: 15px; border-top: 1px solid var(--vscode-panel-border); padding-top: 10px; white-space: pre-wrap; }
+        h3 { color: var(--vscode-symbolIcon-keywordForeground); margin-bottom: 4px; }
+        pre { background: var(--vscode-textBlockCodeBackground); padding: 8px; border-radius: 4px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h4>⚓ Context Captain Agent</h4>
+    <label for="urlInput">Target Tutorial YouTube URL:</label>
+    <input type="text" id="urlInput" placeholder="https://www.youtube.com/watch?v=...">
+    <button id="syncBtn">Sync Subtitle Engine</button>
+    
+    <div id="status">⚓ Standby</div>
+    <div id="output">Your live architectural code audit notes will populate here automatically the second you hit save inside the editor...</div>
+
+    <script>
+        const vscode = acquireVsCodeApi();
+        const syncBtn = document.getElementById('syncBtn');
+        const urlInput = document.getElementById('urlInput');
+        const statusDiv = document.getElementById('status');
+        const outputDiv = document.getElementById('output');
+
+        syncBtn.addEventListener('click', () => {
+            const url = urlInput.value.trim();
+            if (url) {
+                vscode.postMessage({ type: 'submitUrl', url: url });
+            }
+        });
+
+        // Catches response events streaming up from the background engine threads
+        window.addEventListener('message', event => {
+            const message = event.data;
+            switch (message.type) {
+                case 'status':
+                    statusDiv.innerText = message.text;
+                    break;
+                case 'renderResponse':
+                    // Convert basic markdown tags into styled UI dividers for clean scannability
+                    let formattedText = message.text
+                        .replace(/### (⚓ Captain's Log)/g, '<h3>$1</h3>')
+                        .replace(/### (💡 The Root Cause)/g, '<h3>$1</h3>')
+                        .replace(/### (🛠️ The Fix)/g, '<h3>$1</h3>')
+                        .replace(/```javascript([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+                        .replace(/`([^`]+)`/g, '<code>$1</code>');
+                    outputDiv.innerHTML = formattedText;
+                    break;
+            }
+        });
+    </script>
+</body>
+</html>

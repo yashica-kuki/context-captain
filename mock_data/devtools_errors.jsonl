@@ -1,0 +1,2 @@
+{"timestamp":"2026-05-25T14:13:30","error":"Attempted import error: 'useHistory' is not exported from react-router-dom.","severity":"high"}
+{"timestamp":"2026-05-25T14:14:00","error":"history.push is not a function","severity":"medium"}

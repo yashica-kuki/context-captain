@@ -1,0 +1,2 @@
+{"timestamp":"2026-05-25T14:12:00","project":"portfolio-app","active_file":"App.jsx","code_snippet":"const history = useHistory();","framework":"React"}
+{"timestamp":"2026-05-25T14:13:00","project":"portfolio-app","active_file":"Navbar.jsx","code_snippet":"history.push('/dashboard')","framework":"React"}

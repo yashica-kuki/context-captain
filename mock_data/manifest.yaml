@@ -1,0 +1,54 @@
+# Place this inside .\mock_data\manifest.yaml
+dsl_version: 3
+name: developer_timeline
+version: 0.1.0
+backend: jsonl
+test_queries:
+  - SELECT * FROM developer_timeline.youtube_history LIMIT 1
+tables:
+  - name: youtube_history
+    description: "Local playback logs from followed developer tutorials"
+    source:
+      location: "file:///C:/Users/Dell/OneDrive/Desktop/agent-core/mock_data/" # Keep your actual path here
+      glob: "browser_history.jsonl"
+    columns:
+      - name: timestamp
+        type: Utf8
+      - name: video_title
+        type: Utf8
+      - name: current_timestamp
+        type: Utf8
+      - name: topic
+        type: Utf8
+      - name: url
+        type: Utf8
+
+  - name: vscode_workspace
+    description: "Active file modifications tracked inside the editor"
+    source:
+      location: "file:///C:/Users/Dell/OneDrive/Desktop/agent-core/mock_data/" # Keep your actual path here
+      glob: "vscode_changes.jsonl"
+    columns:
+      - name: timestamp
+        type: Utf8
+      - name: project
+        type: Utf8
+      - name: active_file
+        type: Utf8
+      - name: code_snippet
+        type: Utf8
+      - name: framework
+        type: Utf8
+
+  - name: devtools_logs
+    description: "Live runtime console errors captured from the browser"
+    source:
+      location: "file:///C:/Users/Dell/OneDrive/Desktop/agent-core/mock_data/" # Keep your actual path here
+      glob: "devtools_errors.jsonl"
+    columns:
+      - name: timestamp
+        type: Utf8
+      - name: error
+        type: Utf8
+      - name: severity
+        type: Utf8
