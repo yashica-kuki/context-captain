@@ -1,65 +1,91 @@
-# context-captain README
+# ⚓ Context Captain
 
-This is the README for your extension "context-captain". After writing up a brief description, we recommend including the following sections.
+**Context Captain** is an autonomous, proactive AI Workspace Log Auditor Agent built for modern developers. It seamlessly bridges the gap between educational programming media streams (like YouTube tutorials), active development environments, and browser telemetry. 
 
-## Features
-
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
-
-For example if there is an image subfolder under your extension project workspace:
-
-\!\[feature X\]\(images/feature-x.png\)
-
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
-
-## Requirements
-
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
-
-## Extension Settings
-
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
-
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
+Operating on a silent, zero-click event execution loop, Context Captain monitors local file mutations and cross-references them against structured database queries executed over your system logs via **Coral SQL** and **Gemini 2.5 Flash** to stream instant root-cause diagnostics and precision code repair patches directly into your IDE sidebar layout.
 
 ---
 
-## Working with Markdown
+## 🪸 System Architecture & Data Flow
 
-You can author your README using Visual Studio Code.  Here are some useful editor keyboard shortcuts:
+Context Captain operates as a **Context-Aware Proactive RAG (Retrieval-Augmented Generation) System**. Instead of forcing the developer to copy-paste messy logs or manually write chat prompts, the entire process runs entirely behind the scenes:
 
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux)
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux)
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets
+1. **Context Syncing (Ingestion):** The developer pastes a target programming video tutorial URL into the sidebar interface. The extension scrapes the subtitle track and maintains it as an active context stream.
+2. **Proactive Sensing (Perception):** The extension hooks natively into the VS Code filesystem observer framework via `onDidSaveTextDocument`. The moment you save a file (`Ctrl + S`), an automated audit loop kicks off.
+3. **Coral SQL Routing (Refinement):** Instead of dumping massive raw text lines into the cloud (which inflates token bills and causes model hallucinations), the extension speaks to **Coral SQL**. Coral treats your log files (`.jsonl`) as virtual database tables and executes standard, lightning-fast SQL queries locally to filter out background system noise, selecting *only* the specific active crash signatures.
+4. **Gemini Synthesis (Execution):** The highly dense, structured dataset containing your active editor snippet, filtered error anomalies, and relevant video subtitles is dispatched to **Gemini 2.5 Flash**. The AI streams a clear human evaluation framework back into your sidebar panel.
 
-## For more information
+---
 
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
+## ⚙️ Prerequisites & Installation Manual
 
-**Enjoy!**
+To ensure the extension works perfectly with both its AI core and high-speed local SQL database features, follow this step-by-step setup guide.
+
+### 1. Download and Install the Coral SQL CLI Engine
+**Coral SQL** acts as the local relational query manager for the extension. You need to install the CLI binary onto your machine so that your node environment can execute commands through your terminal.
+
+* **Windows Installation:**
+  1. Go to the official [withcoral GitHub Releases Repository](https://github.com/withcoral/coral).
+  2. Download the compressed archive matching your architecture: `coral-x86_64-pc-windows-msvc.zip`.
+  3. Extract the `coral.exe` file into a dedicated directory on your computer (e.g., `C:\Program Files\Coral\`).
+  4. Search for **"Edit the system environment variables"** in your Windows Start Menu.
+  5. Click **Environment Variables**, select the **Path** row under System Variables, click **Edit**, and add the folder path where you placed your `coral.exe` file. Click OK to save.
+  6. Open a fresh PowerShell or Command Prompt window and type `coral --version` to verify the installation.
+
+* **macOS / Linux Installation:**
+  Open your terminal interface and run the native installation brew command or curl shell tap script:
+  ```bash
+  brew install withcoral/tap/coral
+## ⚙️ Setup & Installation Manual
+
+### 2. Verify Your Project Directory Layout
+Ensure your folder architecture matches the standard blueprint exactly. Your mock data logs and source schema layouts must sit within your workspace roots:
+
+```text
+context-captain/
+├── .env                       # 🔑 Your local secure API credential keys
+├── package.json               # 📦 Node dependencies & registration manifests
+├── media/
+│   └── sidebar.html           # 🎨 User interface view panel layout frame
+├── mock_data/
+│   ├── devtools_errors.jsonl  # 🛠️ Simulated browser/terminal console log streams
+│   └── source.yaml            # 🗄️ YAML metadata structure mapping files to SQL tables
+└── src/
+    ├── extension.js           # ⚓ Pure ESM Extension activator lifecycle hook
+    ├── sidebarProvider.js     # 🧠 Complete Local-Cloud data synthesis core agent
+    └── utils/
+        └── youtube_transcript.js # 📺 Subtitle token processing engine
+```
+### 3. Build Your Data Source Descriptor File (`mock_data/source.yaml`)
+Coral SQL relies on a schema descriptor file to know exactly how to turn flat `.jsonl` text logs into relational SQL rows. Create or verify that `mock_data/source.yaml` contains this definition:
+
+```yaml
+name: workspace_telemetry
+tables:
+  - name: devtools_errors
+    description: "Simulated browser telemetry and developer workspace log rows"
+    format: jsonl
+    source:
+      location: "file://mock_data/"
+      glob: "devtools_errors.jsonl"
+    columns:
+      - name: timestamp
+        type: Utf8
+      - name: error_code
+        type: Utf8
+      - name: message
+        type: Utf8
+      - name: stack_trace
+        type: Utf8
+```
+### 4. Setup Extension Node Environment Dependencies
+Navigate directly to your root `context-captain/` folder inside your command line terminal and fetch the required ecosystem packages:
+
+```bash
+npm install
+```
+### 5. Configure Your Secure Environment Credentials (`.env`)
+Create an environment file named exactly `.env` directly inside your root `context-captain/` directory. Fill it with your personal Google AI Studio identity key:
+
+```env
+GEMINI_API_KEY="AIzaSyYourActualSecretKeyGoesRightHere"
